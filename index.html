@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#101425" />
+  <title>Ғалымжан & Аида — Үйлену тойына шақыру</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --navy:#101425;
+      --deep:#070914;
+      --ink:#17192a;
+      --white:#fffdf8;
+      --paper:#fffefa;
+      --muted:#5d6074;
+      --blue:#9fb8e9;
+      --blue2:#6f86c7;
+      --cream:#f2efe3;
+      --gold:#c8a765;
+      --line:rgba(20,24,44,.18);
+      --shadow:rgba(4,6,15,.28);
+    }
+
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:Montserrat,system-ui,sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 15% 8%,rgba(159,184,233,.32),transparent 28%),
+        radial-gradient(circle at 90% 18%,rgba(255,255,255,.18),transparent 30%),
+        linear-gradient(180deg,#12172b 0%,#070914 48%,#101425 100%);
+      overflow-x:hidden;
+    }
+
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      opacity:.15;
+      pointer-events:none;
+      background-image:
+        linear-gradient(45deg,rgba(255,255,255,.06) 25%,transparent 25%),
+        linear-gradient(-45deg,rgba(255,255,255,.045) 25%,transparent 25%);
+      background-size:34px 34px;
+      z-index:0;
+    }
+
+    .app{
+      position:relative;
+      z-index:2;
+      width:min(100%,520px);
+      margin:0 auto;
+      background:var(--paper);
+      min-height:100vh;
+      box-shadow:0 0 80px rgba(0,0,0,.38);
+      overflow:hidden;
+    }
+
+    .section{
+      position:relative;
+      min-height:100vh;
+      padding:52px 22px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      text-align:center;
+      overflow:hidden;
+      background:var(--paper);
+    }
+
+    .section.dark{
+      color:var(--white);
+      background:
+        linear-gradient(180deg,rgba(5,7,17,.72),rgba(5,7,17,.78)),
+        radial-gradient(circle at 50% 25%,rgba(255,255,255,.16),transparent 28%),
+        linear-gradient(135deg,#11162d,#060711);
+    }
+
+    .section.dark:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 50% 42%,rgba(255,255,255,.11),transparent 30%),
+        linear-gradient(90deg,rgba(255,255,255,.07),transparent 22%,transparent 78%,rgba(255,255,255,.06));
+      opacity:.85;
+      pointer-events:none;
+    }
+
+    .section.paper:before,
+    .section.paper:after{
+      content:"";
+      position:absolute;
+      left:-8%;
+      right:-8%;
+      height:58px;
+      background:var(--deep);
+      z-index:1;
+      filter:drop-shadow(0 8px 16px rgba(0,0,0,.18));
+      clip-path:polygon(0 0,5% 22%,10% 5%,16% 28%,23% 10%,31% 24%,39% 6%,48% 22%,56% 4%,66% 30%,75% 8%,84% 24%,92% 6%,100% 20%,100% 100%,0 100%);
+    }
+
+    .section.paper:before{top:-1px;transform:rotate(180deg)}
+    .section.paper:after{bottom:-1px}
+
+    .content{position:relative;z-index:4}
+
+    .hydrangeas{
+      position:absolute;
+      left:0;
+      right:0;
+      height:210px;
+      pointer-events:none;
+      z-index:3;
+    }
+
+    .hydrangeas.top{top:-42px}
+    .hydrangeas.bottom{bottom:-48px}
+
+    .flower{
+      position:absolute;
+      width:118px;
+      height:118px;
+      border-radius:50%;
+      background:
+        radial-gradient(circle at 28% 25%,rgba(255,255,255,.82) 0 4px,transparent 5px),
+        radial-gradient(circle at 62% 28%,rgba(255,255,255,.62) 0 5px,transparent 6px),
+        radial-gradient(circle at 42% 58%,rgba(255,255,255,.50) 0 5px,transparent 6px),
+        radial-gradient(circle at 70% 67%,rgba(255,255,255,.52) 0 5px,transparent 6px),
+        radial-gradient(circle at 30% 72%,rgba(255,255,255,.50) 0 5px,transparent 6px),
+        radial-gradient(circle at 50% 50%,var(--blue) 0 38%,var(--blue2) 78%,rgba(38,47,91,.82) 100%);
+      box-shadow:inset 0 8px 22px rgba(255,255,255,.34), inset 0 -18px 24px rgba(24,32,75,.28), 0 14px 22px rgba(0,0,0,.18);
+      animation:float 5.5s ease-in-out infinite;
+    }
+
+    .flower.white{
+      background:
+        radial-gradient(circle at 28% 25%,rgba(255,255,255,.96) 0 4px,transparent 5px),
+        radial-gradient(circle at 62% 28%,rgba(255,255,255,.88) 0 5px,transparent 6px),
+        radial-gradient(circle at 42% 58%,rgba(240,237,225,.75) 0 5px,transparent 6px),
+        radial-gradient(circle at 70% 67%,rgba(255,255,255,.80) 0 5px,transparent 6px),
+        radial-gradient(circle at 30% 72%,rgba(235,232,220,.74) 0 5px,transparent 6px),
+        radial-gradient(circle at 50% 50%,#fffdf6 0 35%,#e7e4d7 86%,#cfcbbd 100%);
+    }
+
+    .f1{left:-24px;bottom:18px;width:126px;height:126px}
+    .f2{left:70px;bottom:-6px;width:96px;height:96px;animation-delay:.6s}
+    .f3{left:154px;bottom:22px;width:130px;height:130px;animation-delay:1s}
+    .f4{right:82px;bottom:-4px;width:116px;height:116px;animation-delay:.2s}
+    .f5{right:-24px;bottom:28px;width:128px;height:128px;animation-delay:1.2s}
+    .f6{left:18px;top:4px;width:120px;height:120px;animation-delay:.3s}
+    .f7{right:28px;top:10px;width:116px;height:116px;animation-delay:.9s}
+    .f8{right:118px;top:-16px;width:92px;height:92px;animation-delay:1.4s}
+
+    @keyframes float{
+      0%,100%{transform:translateY(0) rotate(-1deg)}
+      50%{transform:translateY(-8px) rotate(2deg)}
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      margin:0 auto 20px;
+      padding:8px 15px;
+      border:1px solid rgba(255,255,255,.28);
+      border-radius:999px;
+      color:rgba(255,255,255,.86);
+      font-size:11px;
+      letter-spacing:2.6px;
+      text-transform:uppercase;
+      font-weight:500;
+    }
+
+    .paper .badge{
+      color:var(--navy);
+      border-color:rgba(16,20,37,.18);
+      background:rgba(16,20,37,.03);
+    }
+
+    .script{
+      margin:0;
+      font-family:"Great Vibes",cursive;
+      font-weight:400;
+      line-height:.95;
+      color:var(--white);
+      text-shadow:0 4px 20px rgba(0,0,0,.24);
+    }
+
+    .script.small{font-size:clamp(34px,10vw,56px)}
+    .script.big{font-size:clamp(58px,18vw,96px)}
+
+    .paper .script{
+      color:var(--navy);
+      text-shadow:none;
+    }
+
+    .names{
+      margin:16px 0 0;
+      font-family:"Great Vibes",cursive;
+      font-size:clamp(60px,18vw,102px);
+      line-height:.94;
+      color:var(--white);
+      font-weight:400;
+      text-shadow:0 8px 26px rgba(0,0,0,.30);
+    }
+
+    .names span{display:block}
+
+    .date-cover{
+      margin-top:46px;
+      font-family:"Cormorant Garamond",serif;
+      font-size:clamp(29px,8vw,42px);
+      letter-spacing:2px;
+      color:rgba(255,255,255,.84);
+      font-weight:400;
+    }
+
+    h2{
+      margin:0;
+      font-family:"Great Vibes",cursive;
+      font-size:clamp(46px,14vw,76px);
+      font-weight:400;
+      color:var(--navy);
+      line-height:.95;
+    }
+
+    h3{
+      margin:18px 0 0;
+      font-family:"Cormorant Garamond",serif;
+      font-size:clamp(24px,7vw,36px);
+      line-height:1.1;
+      letter-spacing:1.5px;
+      color:var(--navy);
+      font-weight:600;
+      text-transform:uppercase;
+    }
+
+    .invite-list{
+      max-width:390px;
+      margin:24px auto 0;
+      font-family:"Cormorant Garamond",serif;
+      font-size:clamp(22px,6.4vw,31px);
+      line-height:1.36;
+      letter-spacing:1.2px;
+      text-transform:uppercase;
+      color:var(--navy);
+      font-weight:600;
+    }
+
+    .text{
+      max-width:390px;
+      margin:24px auto 0;
+      font-family:"Cormorant Garamond",serif;
+      color:var(--navy);
+      font-size:clamp(22px,6vw,31px);
+      line-height:1.36;
+      letter-spacing:.7px;
+      text-transform:uppercase;
+      font-weight:500;
+    }
+
+    .text .script-inline{
+      font-family:"Great Vibes",cursive;
+      font-size:clamp(38px,11vw,60px);
+      line-height:.9;
+      text-transform:none;
+      letter-spacing:0;
+      color:var(--navy);
+      display:inline-block;
+      margin:8px 0;
+    }
+
+    .month{
+      margin-top:22px;
+      font-family:"Cormorant Garamond",serif;
+      font-size:clamp(28px,7.5vw,42px);
+      letter-spacing:2px;
+      color:var(--navy);
+      font-weight:600;
+      text-transform:uppercase;
+    }
+
+    .calendar{
+      margin:22px auto 0;
+      max-width:340px;
+      color:var(--navy);
+      font-family:"Cormorant Garamond",serif;
+    }
+
+    .week,.days{
+      display:grid;
+      grid-template-columns:repeat(7,1fr);
+      gap:8px;
+      text-align:center;
+    }
+
+    .week{
+      margin-bottom:12px;
+      font-size:18px;
+      letter-spacing:1px;
+      font-weight:600;
+    }
+
+    .days div{
+      min-height:31px;
+      line-height:31px;
+      position:relative;
+      font-size:23px;
+      font-weight:500;
+    }
+
+    .days .empty{opacity:0}
+
+    .days .mark{
+      color:var(--navy);
+      font-weight:700;
+    }
+
+    .days .mark:after{
+      content:"♡";
+      position:absolute;
+      inset:-11px 0 0;
+      display:grid;
+      place-items:center;
+      font-size:48px;
+      color:var(--navy);
+      font-weight:400;
+      transform:rotate(-6deg);
+      opacity:.9;
+    }
+
+    .time{
+      margin:28px auto 0;
+      font-family:"Great Vibes",cursive;
+      font-size:clamp(42px,12vw,62px);
+      line-height:1;
+      color:var(--navy);
+    }
+
+    .time-value{
+      margin:12px auto 0;
+      font-family:"Cormorant Garamond",serif;
+      font-size:clamp(34px,10vw,50px);
+      color:var(--navy);
+      letter-spacing:1px;
+    }
+
+    .dark-block{
+      position:relative;
+      margin:30px -22px 0;
+      padding:48px 24px;
+      color:var(--white);
+      background:
+        linear-gradient(180deg,rgba(5,7,17,.74),rgba(5,7,17,.82)),
+        radial-gradient(circle at 50% 30%,rgba(255,255,255,.16),transparent 35%),
+        linear-gradient(135deg,#12172b,#050711);
+      overflow:hidden;
+      clip-path:polygon(0 7%,8% 4%,18% 8%,30% 3%,45% 7%,61% 2%,77% 8%,91% 3%,100% 7%,100% 93%,90% 96%,78% 91%,62% 98%,45% 92%,30% 97%,15% 91%,0 96%);
+    }
+
+    .dark-block .script,
+    .dark-block .address,
+    .dark-block h2{
+      color:var(--white);
+    }
+
+    .address{
+      margin:20px auto 0;
+      max-width:390px;
+      font-family:"Cormorant Garamond",serif;
+      font-size:clamp(22px,6vw,31px);
+      line-height:1.34;
+      letter-spacing:1.2px;
+      text-transform:uppercase;
+      color:var(--white);
+    }
+
+    .map-icon{
+      width:74px;
+      height:74px;
+      margin:24px auto 10px;
+      border-radius:18px;
+      display:grid;
+      place-items:center;
+      color:var(--navy);
+      font-size:34px;
+      background:linear-gradient(135deg,#f2efe3,#9fb8e9);
+      box-shadow:0 14px 26px rgba(0,0,0,.22);
+      text-decoration:none;
+    }
+
+    .map-text{
+      display:block;
+      margin-top:8px;
+      color:rgba(255,255,255,.86);
+      font-family:"Cormorant Garamond",serif;
+      font-size:24px;
+      text-decoration:none;
+    }
+
+    .program{
+      margin:30px auto 0;
+      max-width:390px;
+      font-family:"Cormorant Garamond",serif;
+      color:var(--navy);
+      text-transform:uppercase;
+    }
+
+    .program-item{
+      margin:24px 0;
+    }
+
+    .program-time{
+      font-size:28px;
+      letter-spacing:1px;
+    }
+
+    .program-title{
+      margin-top:8px;
+      font-size:clamp(22px,6vw,31px);
+      line-height:1.25;
+      letter-spacing:1.1px;
+      font-weight:600;
+    }
+
+    .hosts{
+      margin:36px auto 0;
+      max-width:390px;
+    }
+
+    .hosts-title{
+      font-family:"Great Vibes",cursive;
+      font-size:clamp(42px,12vw,64px);
+      color:var(--navy);
+      line-height:1;
+    }
+
+    .hosts-name{
+      margin-top:20px;
+      font-family:"Great Vibes",cursive;
+      font-size:clamp(50px,15vw,78px);
+      color:var(--navy);
+      line-height:.95;
+    }
+
+    .rsvp{
+      max-width:390px;
+      margin:28px auto 0;
+      text-align:left;
+      font-family:Montserrat,system-ui,sans-serif;
+    }
+
+    .rsvp label{
+      display:block;
+      margin:16px 0 8px;
+      color:var(--navy);
+      font-size:15px;
+      font-weight:500;
+      line-height:1.45;
+    }
+
+    .rsvp input{
+      width:100%;
+      min-height:54px;
+      border:1px solid rgba(16,20,37,.34);
+      background:transparent;
+      border-radius:0;
+      padding:0 14px;
+      font:500 16px Montserrat,sans-serif;
+      outline:none;
+      color:var(--navy);
+    }
+
+    .radio{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin:12px 0;
+      font-size:16px;
+      color:var(--navy);
+    }
+
+    .radio i{
+      width:24px;
+      height:24px;
+      border:2px solid rgba(16,20,37,.42);
+      border-radius:50%;
+      flex:0 0 auto;
+    }
+
+    .btn{
+      width:100%;
+      max-width:270px;
+      min-height:56px;
+      margin:26px auto 0;
+      border:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--white);
+      background:linear-gradient(135deg,#20235e,#0b0e3f);
+      font:700 16px Montserrat,sans-serif;
+      text-decoration:none;
+      cursor:pointer;
+      box-shadow:0 14px 28px rgba(16,20,37,.18);
+    }
+
+    .countdown{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:8px;
+      max-width:390px;
+      margin:26px auto 0;
+      font-family:"Cormorant Garamond",serif;
+    }
+
+    .count{
+      padding:12px 3px;
+      border:1px solid rgba(16,20,37,.18);
+      background:rgba(16,20,37,.03);
+    }
+
+    .count b{
+      display:block;
+      font-size:31px;
+      line-height:1;
+      color:var(--navy);
+    }
+
+    .count span{
+      display:block;
+      margin-top:6px;
+      font-family:Montserrat,sans-serif;
+      font-size:10px;
+      text-transform:uppercase;
+      color:var(--muted);
+      font-weight:800;
+      letter-spacing:.8px;
+    }
+
+    .round-stamp{
+      position:absolute;
+      left:86px;
+      top:316px;
+      width:88px;
+      height:88px;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.55);
+      color:rgba(255,255,255,.82);
+      display:grid;
+      place-items:center;
+      font-size:8px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      animation:spin 12s linear infinite;
+    }
+
+    .round-stamp:after{
+      content:"";
+      width:24px;
+      height:24px;
+      background:rgba(255,255,255,.86);
+      display:block;
+      position:absolute;
+      inset:0;
+      margin:auto;
+    }
+
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .fade{
+      opacity:0;
+      transform:translateY(24px);
+      animation:fade .9s ease forwards;
+    }
+
+    .d1{animation-delay:.12s}.d2{animation-delay:.26s}.d3{animation-delay:.40s}.d4{animation-delay:.54s}
+
+    @keyframes fade{
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    @media(max-width:380px){
+      .section{padding-left:18px;padding-right:18px}
+      .dark-block{margin-left:-18px;margin-right:-18px}
+      .invite-list{font-size:25px}
+      .round-stamp{left:62px;top:305px}
+      .flower{transform:scale(.88)}
+    }
+  
+    .music-btn{
+      position:fixed;
+      right:16px;
+      top:16px;
+      z-index:50;
+      width:54px;
+      height:54px;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.45);
+      background:rgba(16,20,37,.72);
+      color:#fffefa;
+      display:grid;
+      place-items:center;
+      font-size:20px;
+      cursor:pointer;
+      backdrop-filter:blur(12px);
+      box-shadow:0 14px 30px rgba(0,0,0,.22);
+    }
+
+    .music-label{
+      position:fixed;
+      right:78px;
+      top:24px;
+      z-index:50;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(16,20,37,.68);
+      color:#fffefa;
+      border:1px solid rgba(255,255,255,.25);
+      font:600 11px Montserrat,sans-serif;
+      letter-spacing:.5px;
+      backdrop-filter:blur(12px);
+      max-width:190px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    @media(max-width:380px){
+      .music-label{display:none}
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <button class="music-btn" id="musicBtn" type="button" aria-label="Әуенді қосу">▶</button>
+  <div class="music-label" id="musicLabel">Әуенді қосу</div>
+  <audio id="music" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <main class="app">
+
+    <section class="section dark" id="home">
+      <div class="hydrangeas top">
+        <span class="flower f6"></span>
+        <span class="flower white f8"></span>
+        <span class="flower f7"></span>
+      </div>
+
+      <div class="content">
+        <p class="badge fade">Үйлену тойы</p>
+        <p class="script small fade d1">Wedding day</p>
+        <div class="names fade d2">
+          <span>Ғалымжан</span>
+          <span>Аида</span>
+        </div>
+        <div class="round-stamp">шақыру · той · қуаныш · бақыт</div>
+        <p class="date-cover fade d3">12 | 09 | 2026</p>
+      </div>
+
+      <div class="hydrangeas bottom">
+        <span class="flower white f1"></span>
+        <span class="flower f2"></span>
+        <span class="flower f3"></span>
+        <span class="flower white f4"></span>
+        <span class="flower f5"></span>
+      </div>
+    </section>
+
+    <section class="section paper">
+      <div class="hydrangeas top">
+        <span class="flower white f6"></span>
+        <span class="flower f8"></span>
+        <span class="flower f7"></span>
+      </div>
+
+      <div class="content">
+        <h2>Құрметті</h2>
+        <div class="invite-list">
+          Ағайын-туыс,<br>
+          бауырлар,<br>
+          құда-жекжат,<br>
+          нағашы-жиен,<br>
+          бөлелер,<br>
+          құрып-құрдас,<br>
+          дос-жарандар,<br>
+          әріптестер, көршілер!
+        </div>
+
+        <div class="text">
+          Сіздерді балаларымыз<br>
+          <span class="script-inline">Ғалымжан мен Аиданың</span><br>
+          үйлену тойына арналған ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!
+        </div>
+      </div>
+
+      <div class="dark-block">
+        <p class="script small">Қуанышымызға ортақ болыңыз</p>
+      </div>
+    </section>
+
+    <section class="section paper">
+      <div class="hydrangeas top">
+        <span class="flower f6"></span>
+        <span class="flower white f8"></span>
+        <span class="flower f7"></span>
+      </div>
+
+      <div class="content">
+        <h2>Той салтанаты:</h2>
+        <div class="month">12 | 09 | 2026 жыл</div>
+
+        <div class="calendar">
+          <div class="week">
+            <div>ДС</div><div>СС</div><div>СР</div><div>БС</div><div>ЖМ</div><div>СБ</div><div>ЖС</div>
+          </div>
+          <div class="days">
+            <div class="empty">0</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div>
+            <div>7</div><div>8</div><div>9</div><div>10</div><div>11</div><div class="mark">12</div><div>13</div>
+            <div>14</div><div>15</div><div>16</div><div>17</div><div>18</div><div>19</div><div>20</div>
+            <div>21</div><div>22</div><div>23</div><div>24</div><div>25</div><div>26</div><div>27</div>
+            <div>28</div><div>29</div><div>30</div><div class="empty">0</div><div class="empty">0</div><div class="empty">0</div><div class="empty">0</div>
+          </div>
+        </div>
+
+        <div class="time">Басталу уақыты:</div>
+        <div class="time-value">13:00-де</div>
+
+        <div class="countdown">
+          <div class="count"><b id="daysLeft">0</b><span>күн</span></div>
+          <div class="count"><b id="hoursLeft">00</b><span>сағат</span></div>
+          <div class="count"><b id="minutesLeft">00</b><span>мин</span></div>
+          <div class="count"><b id="secondsLeft">00</b><span>сек</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section paper" id="place">
+      <div class="dark-block">
+        <p class="script small">Мекен-жайымыз:</p>
+        <div class="address">
+          Атырау қаласы,<br>
+          Нұрсая ықшам ауданы,<br>
+          Ақжарма көшесі, 31<br>
+          “Samruk Hall” мейрамханасы
+        </div>
+        <a class="map-icon" href="https://www.google.com/maps/search/?api=1&query=Samruk%20Hall%20%D0%9D%D2%B1%D1%80%D1%81%D0%B0%D1%8F%20%D0%90%D2%9B%D0%B6%D0%B0%D1%80%D0%BC%D0%B0%2031%20%D0%90%D1%82%D1%8B%D1%80%D0%B0%D1%83" target="_blank" rel="noopener">⌖</a>
+        <a class="map-text" href="https://www.google.com/maps/search/?api=1&query=Samruk%20Hall%20%D0%9D%D2%B1%D1%80%D1%81%D0%B0%D1%8F%20%D0%90%D2%9B%D0%B6%D0%B0%D1%80%D0%BC%D0%B0%2031%20%D0%90%D1%82%D1%8B%D1%80%D0%B0%D1%83" target="_blank" rel="noopener">Картаны ашу</a>
+      </div>
+
+      <div class="content">
+        <h2>Той бағдарламасы:</h2>
+        <div class="program">
+          <div class="program-item">
+            <div class="program-time">— 13:00 —</div>
+            <div class="program-title">Қонақтардың жиналуы</div>
+          </div>
+          <div class="program-item">
+            <div class="program-time">— 13:30 —</div>
+            <div class="program-title">Ақ дастархан</div>
+          </div>
+          <div class="program-item">
+            <div class="program-time">— 14:00 —</div>
+            <div class="program-title">Тойдың басталуы</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hydrangeas bottom">
+        <span class="flower f1"></span>
+        <span class="flower white f2"></span>
+        <span class="flower f4"></span>
+      </div>
+    </section>
+
+    <section class="section paper">
+      <div class="content">
+        <h2>Сауалнама:</h2>
+        <h3>Тойға қатысуыңызды растауыңызды сұраймыз:</h3>
+
+        <form class="rsvp" onsubmit="sendWhatsApp(event)">
+          <label>Аты-жөніңізді жазыңыз:</label>
+          <input id="guestName" type="text" placeholder="Осы жерге жазыңыз" />
+
+          <label>Тойға келесіз бе?</label>
+          <div class="radio" onclick="chooseAnswer('Иә, келемін')"><i></i><span>Иә, келемін</span></div>
+          <div class="radio" onclick="chooseAnswer('Жұбайыммен келемін')"><i></i><span>Жұбайыммен келемін</span></div>
+          <div class="radio" onclick="chooseAnswer('Өкінішке орай қатыса алмаймын')"><i></i><span>Өкінішке орай қатыса алмаймын</span></div>
+
+          <button class="btn" type="submit">Жауапты жіберу</button>
+        </form>
+      </div>
+
+      <div class="hydrangeas bottom">
+        <span class="flower f1"></span>
+        <span class="flower white f2"></span>
+        <span class="flower f3"></span>
+        <span class="flower white f4"></span>
+        <span class="flower f5"></span>
+      </div>
+    </section>
+
+    <section class="section dark">
+      <div class="content">
+        <h2 style="color:#fff">Той иелері:</h2>
+        <div class="hosts">
+          <div class="hosts-title">Құрметпен шақырушылар</div>
+          <div class="hosts-name">Жанбырбай<br>Анаргүл</div>
+        </div>
+        <p class="date-cover">12 | 09 | 2026</p>
+      </div>
+
+      <div class="hydrangeas bottom">
+        <span class="flower white f1"></span>
+        <span class="flower f2"></span>
+        <span class="flower f3"></span>
+        <span class="flower white f4"></span>
+        <span class="flower f5"></span>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const eventDate = new Date("2026-09-12T13:00:00+05:00").getTime();
+    const d = document.getElementById("daysLeft");
+    const h = document.getElementById("hoursLeft");
+    const m = document.getElementById("minutesLeft");
+    const s = document.getElementById("secondsLeft");
+
+    function pad(n){ return String(n).padStart(2, "0"); }
+
+    function updateCountdown(){
+      const diff = eventDate - Date.now();
+      if(diff <= 0){
+        d.textContent = "0";
+        h.textContent = "00";
+        m.textContent = "00";
+        s.textContent = "00";
+        return;
+      }
+      d.textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      h.textContent = pad(Math.floor((diff / (1000 * 60 * 60)) % 24));
+      m.textContent = pad(Math.floor((diff / (1000 * 60)) % 60));
+      s.textContent = pad(Math.floor((diff / 1000) % 60));
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    let selectedAnswer = "";
+
+    function chooseAnswer(answer){
+      selectedAnswer = answer;
+      document.querySelectorAll(".radio i").forEach(i => i.style.background = "transparent");
+      event.currentTarget.querySelector("i").style.background = "#101425";
+      event.currentTarget.querySelector("i").style.boxShadow = "inset 0 0 0 5px #fffefa";
+    }
+
+    function sendWhatsApp(e){
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim() || "Аты-жөні көрсетілмеді";
+      const answer = selectedAnswer || "Жауап таңдалмады";
+      const text = "Ғалымжан мен Аиданың тойына жауап:%0AАты-жөні: " + encodeURIComponent(name) + "%0AЖауап: " + encodeURIComponent(answer);
+      window.open("https://wa.me/?text=" + text, "_blank");
+    }
+    const music = document.getElementById("music");
+    const musicBtn = document.getElementById("musicBtn");
+    const musicLabel = document.getElementById("musicLabel");
+
+    async function toggleMusic(){
+      if(!music.paused){
+        music.pause();
+        musicBtn.textContent = "▶";
+        musicLabel.textContent = "Әуенді қосу";
+        return;
+      }
+
+      try{
+        await music.play();
+        musicBtn.textContent = "❚❚";
+        musicLabel.textContent = "Әуен ойнап тұр";
+      }catch(e){
+        musicBtn.textContent = "▶";
+        musicLabel.textContent = "music.mp3 табылмады";
+        alert("Музыка табылмады. GitHub-қа music.mp3 файлын index.html жанында жүктеңіз.");
+      }
+    }
+
+    musicBtn.addEventListener("click", toggleMusic);
+
+    document.querySelectorAll(".btn, .map-icon, .map-text").forEach(el => {
+      el.addEventListener("click", () => {
+        if(music.paused){
+          music.play().then(() => {
+            musicBtn.textContent = "❚❚";
+            musicLabel.textContent = "Әуен ойнап тұр";
+          }).catch(() => {});
+        }
+      });
+    });
+
+  </script>
+</body>
+</html>
